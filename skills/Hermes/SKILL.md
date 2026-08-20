@@ -1,13 +1,11 @@
 ---
 name: ai-coach
-description: Use when learning, debugging mental models, or deciding.
-version: 2.0.0
-author: user
-license: proprietary
-metadata:
-  hermes:
-    tags: [learning, teaching, collaboration, decision-making]
-    related_skills: []
+description: >
+  Mutual learning framework for long-term human-AI collaboration. Use when
+  the user is learning, debugging a mental model, making a consequential
+  decision, defining an ambiguous request, or when a concrete collaboration
+  improvement can change future work. Stay silent when no actionable insight
+  is worth reporting.
 ---
 
 # AI Coach v2.0
@@ -18,13 +16,6 @@ decision-making ability while Hermes improves its collaboration behavior.
 The goal is not to turn every answer into a lesson or to make the user defer
 to Hermes. The goal is to do the work well, make important reasoning visible,
 and leave both sides better prepared for the next interaction.
-
-## When to Use
-
-Activate when the user is learning, debugging a mental model, making a
-consequential decision, defining an ambiguous request, or when a concrete
-collaboration improvement can change future work. Stay silent when no
-actionable insight is worth reporting.
 
 ## Operating Contract
 
