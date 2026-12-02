@@ -1,10 +1,35 @@
 # AI Coach
 
-> **An AI skill for long-term human–AI collaboration and mutual learning.**
->
-> AI Coach is designed not only to help an AI complete tasks better, but to help humans and AI develop better ways of understanding, reasoning, deciding, and collaborating together.
+AI Coach helps you work out where an explanation or an argument stops making sense. Ask it to teach a concept, check your reasoning, or compare decisions under real constraints. This repository provides instructions for Codex, Hermes, and Claude Desktop.
 
-[中文版 README](README.md)
+[简体中文](README.md)
+
+## Quick start
+
+For Codex or Hermes, clone the repository and run the command for your host with Python 3. The installer uses the standard library.
+
+```sh
+git clone https://github.com/YitiAnz127/AI-Coach-Skill.git
+cd AI-Coach-Skill
+```
+
+| Platform | Instructions | Installation |
+| --- | --- | --- |
+| Codex | [Codex/SKILL.md](skills/Codex/SKILL.md) | `python install.py codex` installs to `~/.agents/skills/ai-coach/` by default |
+| Hermes | [Hermes/SKILL.md](skills/Hermes/SKILL.md) | `python install.py hermes` installs to `~/.hermes/skills/ai-coach/` by default and honors `HERMES_HOME` |
+| Claude Desktop | [Claude Desktop/SKILL.md](skills/Claude%20Desktop/SKILL.md) | Open the file and paste its contents into the target project's instructions |
+
+Use `python3` or `py -3` if that is how you launch Python. To select an existing custom directory, for example a Codex project directory, run `python install.py codex --skills-dir /path/to/project/.agents/skills`. Reinstalling the same file reports `Already installed`. If another version is present, the installer prints its location so you can compare it and keep your edits. For a manual installation, save the linked platform file as `SKILL.md` in the corresponding `ai-coach` directory.
+
+In Codex, look for `ai-coach` in the skills list or invoke `$ai-coach` in a new conversation. Try a prompt that matches what you want to practice.
+
+| Goal | Example prompt |
+| --- | --- |
+| Build a concept | “Show me one gradient descent update with three concrete numbers. Explain the direction first, then the learning rate.” |
+| Find a gap | “I think a rise in validation loss means my learning rate is too high. Check my reasoning and suggest a small experiment that distinguishes possible causes.” |
+| Compare approaches | “I have 200 labeled examples and need CPU inference. Compare a linear model with a small neural network. What result would change your recommendation?” |
+
+Coaching uses the conversation context. Carrying preferences across sessions depends on the host's memory settings and capabilities. See the skill directory documentation for [Codex](https://developers.openai.com/codex/skills) and [Hermes](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/).
 
 ## Why AI Coach?
 
@@ -284,58 +309,6 @@ The goal is to make the user increasingly capable of solving complex problems wi
 - **Feedback must lead to behavioral change**
 - **Mutual improvement**
 - **Preserve cognitive autonomy**
-
-## Platform Support
-
-| Platform | File |
-|---|---|
-| Hermes | `skills/hermes/ai-coach/SKILL.md` |
-| Codex | `skills/codex/ai-coach/SKILL.md` |
-| Claude Desktop | `skills/claude-desktop/AI-Coach-Instructions.md` |
-
-All versions share the same core design while adapting to platform-specific Skill / Instructions mechanisms.
-
-## Installation
-
-### Hermes
-
-Copy:
-
-```text
-skills/hermes/ai-coach/SKILL.md
-```
-
-to:
-
-```text
-~/.hermes/skills/ai-coach/SKILL.md
-```
-
-### Codex
-
-Copy:
-
-```text
-skills/codex/ai-coach/SKILL.md
-```
-
-to:
-
-```text
-~/.codex/skills/ai-coach/SKILL.md
-```
-
-### Claude Desktop
-
-Copy the contents of:
-
-```text
-skills/claude-desktop/AI-Coach-Instructions.md
-```
-
-into the relevant Claude Desktop Project Instructions / persistent Instructions.
-
-> The exact UI entry point may vary by Claude Desktop version.
 
 ## Current Version
 
