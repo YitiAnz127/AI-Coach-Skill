@@ -1,10 +1,35 @@
 # AI Coach
 
-> **一个用于长期人机协作与共同学习的 AI Skill。**
->
-> AI Coach 不只是帮助 AI 更好地完成任务，而是让 AI 与人一起形成更好的理解、推理、决策与协作方式。
+AI Coach 帮你把一个“我没懂”的问题拆到具体卡点。你可以让它解释一个概念、检查一段推理，或在给定约束下比较几个方案。仓库提供 Codex、Hermes 和 Claude Desktop 三份平台指令。
 
 [English README](README_EN.md)
+
+## 快速开始
+
+如果使用 Codex 或 Hermes，先克隆仓库，再用 Python 3 运行对应的安装命令。安装脚本只需 Python 标准库。
+
+```sh
+git clone https://github.com/YitiAnz127/AI-Coach-Skill.git
+cd AI-Coach-Skill
+```
+
+| 平台 | 仓库中的指令 | 安装方式 |
+| --- | --- | --- |
+| Codex | [Codex/SKILL.md](skills/Codex/SKILL.md) | `python install.py codex`，默认写入 `~/.agents/skills/ai-coach/` |
+| Hermes | [Hermes/SKILL.md](skills/Hermes/SKILL.md) | `python install.py hermes`，默认写入 `~/.hermes/skills/ai-coach/`，支持 `HERMES_HOME` |
+| Claude Desktop | [Claude Desktop/SKILL.md](skills/Claude%20Desktop/SKILL.md) | 打开链接，将指令正文复制到目标项目的 Project Instructions |
+
+如果你的 Python 命令是 `python3` 或 `py -3`，替换上面的 `python` 即可。安装到现有自定义目录时，例如 Codex 的项目级技能目录，运行 `python install.py codex --skills-dir /path/to/project/.agents/skills`。重复安装同一份文件会显示 `Already installed`。如果已有同名技能且内容不同，脚本会显示文件位置，方便你对照并保留自己的修改。也可以直接下载表中的文件，手动放入对应的 `ai-coach` 目录并命名为 `SKILL.md`。
+
+在 Codex 的技能列表里找到 `ai-coach`，或在新对话中用 `$ai-coach` 点名调用。下面几种问法可以直接试用。
+
+| 想练什么 | 可以这样问 |
+| --- | --- |
+| 建立概念 | “用三个数值举例说明梯度下降的一次更新。先帮我理解方向，再解释学习率。” |
+| 定位误解 | “我认为验证集损失上升就代表学习率太大。检查我的推理，并给一个能区分原因的小实验。” |
+| 比较方案 | “我只有 200 条标注样本，需要在 CPU 上预测。比较线性模型和小型神经网络，并说说什么结果会改变你的建议。” |
+
+教学反馈取决于当前对话。跨会话沿用学习偏好需要宿主提供并启用相应的记忆功能。平台技能目录说明见 [Codex](https://developers.openai.com/codex/skills) 和 [Hermes](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/)。
 
 ## 为什么需要 AI Coach？
 
@@ -346,58 +371,6 @@ AI 可以提升何时解释、何时询问、如何判断理解状态、如何�
 - **Feedback must lead to behavioral change** — 反馈必须转化为未来行为。
 - **Mutual improvement** — AI 不是给用户评分。
 - **Preserve cognitive autonomy** — 增强人的能力，而不是制造依赖。
-
-## 平台支持
-
-| 平台 | 文件 |
-|---|---|
-| Hermes | `skills/hermes/ai-coach/SKILL.md` |
-| Codex | `skills/codex/ai-coach/SKILL.md` |
-| Claude Desktop | `skills/claude-desktop/AI-Coach-Instructions.md` |
-
-三个版本共享同一核心设计，并针对各平台的 Skill / Instructions 机制适配。
-
-## 安装
-
-### Hermes
-
-将：
-
-```text
-skills/hermes/ai-coach/SKILL.md
-```
-
-复制到：
-
-```text
-~/.hermes/skills/ai-coach/SKILL.md
-```
-
-### Codex
-
-将：
-
-```text
-skills/codex/ai-coach/SKILL.md
-```
-
-复制到：
-
-```text
-~/.codex/skills/ai-coach/SKILL.md
-```
-
-### Claude Desktop
-
-将：
-
-```text
-skills/claude-desktop/AI-Coach-Instructions.md
-```
-
-的内容加入 Claude Desktop 的 Project Instructions / 持久化 Instructions。
-
-> Claude Desktop 的具体 UI 入口可能随版本变化，因此仓库不绑定某一个界面路径。
 
 ## 当前版本
 
